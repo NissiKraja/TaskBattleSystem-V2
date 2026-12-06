@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "type": "java", "name": "Server (GUI)", "request": "launch", "mainClass": "ServerGUI" },
+    { "type": "java", "name": "Player (GUI)", "request": "launch", "mainClass": "ClientGUI" },
+    { "type": "java", "name": "Server", "request": "launch", "mainClass": "Server", "console": "integratedTerminal" },
+    { "type": "java", "name": "Client", "request": "launch", "mainClass": "Client", "console": "integratedTerminal" },
+    { "type": "java", "name": "Client 2", "request": "launch", "mainClass": "Client", "console": "integratedTerminal" },
+    { "type": "java", "name": "1 - Score Service", "request": "launch", "mainClass": "score.ScoreService", "console": "integratedTerminal", "args": ["${input:scoreIp}"] },
+    { "type": "java", "name": "2 - Gateway", "request": "launch", "mainClass": "gateway.GatewayService", "console": "integratedTerminal", "args": ["${input:scoreIp}"] },
+    { "type": "java", "name": "3 - Task Service", "request": "launch", "mainClass": "task.TaskService", "console": "integratedTerminal", "args": ["${input:gatewayIp}", "${input:scoreIp}"] }
+  ],
+  "inputs": [
+    { "id": "scoreIp", "type": "promptString", "description": "IP of the laptop that runs the Score Service", "default": "localhost" },
+    { "id": "gatewayIp", "type": "promptString", "description": "IP of the laptop that runs the Gateway", "default": "localhost" }
+  ]
+}
